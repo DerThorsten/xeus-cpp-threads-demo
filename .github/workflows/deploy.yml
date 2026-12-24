@@ -1,8 +1,7 @@
 name: deploy
 
-# Only by hand until xeus-cpp with threads is on the channel. Then uncomment:
 on:
-  # push: {branches: [main]}
+  push: {branches: [main]}
   workflow_dispatch:
 
 permissions:

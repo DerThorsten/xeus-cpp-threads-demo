@@ -5,8 +5,7 @@ channels:
   - https://prefix.dev/emscripten-forge/7x-experimental
   - https://prefix.dev/conda-forge
 dependencies:
-  # with threads from build 2 on: until that is on the channel, the build
-  # stops here
-  - xeus-cpp
+  # threads work from build 2 of 0.11.0 on
+  - xeus-cpp >=0.11.0
   # the flavor with threads (the default flavor has none)
   - emscripten-abi=*=pthreads_*
