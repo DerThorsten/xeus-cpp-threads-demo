@@ -1,0 +1,37 @@
+[workspace]
+name = "xeus-cpp-threads-demo"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+[dependencies]
+python = "3.13.*"
+nodejs = ">=22"
+jupyterlab = ">=4.5,<5"
+jupyterlite-core = ">=0.7"
+jupyter_server = "*"
+pip = "*"
+
+[pypi-dependencies]
+# jupyterlite/xeus#393: the loader for the packages of the emscripten 7
+# channel (not released yet), plus jupyterlite/xeus#396: without it the
+# kernel can die on a cross-origin isolated page while it reads files
+jupyterlite-xeus = { git = "https://github.com/DerThorsten/jupyterlite-xeus-loader.git", rev = "7b496262a50b66d8d02afdd874bf693553a970db" }
+# the look: jupyter-modernize (editor keys, themes, defaults)
+jupyter-modernize = ">=0.2"
+jupyter-monokai-theme = "*"
+jupyter-codemirror-extras = "*"
+
+[tasks]
+build = "jupyter lite build --contents content --output-dir dist && python isolate.py dist"
+serve = "python serve.py"
+
+[feature.test.dependencies]
+playwright-python = "*"
+
+[feature.test.tasks]
+install-browser = "playwright install chromium-headless-shell"
+# runs every notebook in a browser: pixi run -e test check <url of the site>
+check = "python check.py"
+
+[environments]
+test = ["test"]

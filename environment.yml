@@ -1,0 +1,11 @@
+# The packages of the kernel (wasm), from the experimental emscripten-forge
+# channel built with emscripten 7.
+name: xeus-cpp-threads
+channels:
+  - https://prefix.dev/emscripten-forge/7x-experimental
+  - https://prefix.dev/conda-forge
+dependencies:
+  # not on the channel yet with threads: until then the build stops here
+  - xeus-cpp
+  # the flavor with threads (the default flavor has none)
+  - emscripten-abi=*=pthreads_*

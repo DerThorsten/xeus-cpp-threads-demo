@@ -1,0 +1,28 @@
+{
+  "@jupyterlab/apputils-extension:themes": {
+    "theme": "VS Code Dark+"
+  },
+  "@jupyterlab/apputils-extension:sessionDialogs": {
+    "skipKernelRestartDialog": true
+  },
+  "@jupyterlab/completer-extension:manager": {
+    "autoCompletion": true
+  },
+  "@jupyterlab/codemirror-extension:plugin": {
+    "defaultConfig": {
+      "lineNumbers": true,
+      "codeFolding": true,
+      "matchBrackets": true,
+      "autoClosingBrackets": true,
+      "highlightActiveLine": true,
+      "rectangularSelection": true
+    }
+  },
+  "@jupyterlab/notebook-extension:tracker": {
+    "codeCellConfig": {
+      "lineNumbers": true,
+      "codeFolding": true,
+      "autoClosingBrackets": true
+    }
+  }
+}
