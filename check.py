@@ -57,5 +57,9 @@ with sync_playwright() as p:
             if result["code"]:
                 print(f"--- cell {i} [{result['count']}]", *map(text, result["outputs"]), sep="\n", flush=True)
                 failed |= not result["count"] or any(o["output_type"] == "error" for o in result["outputs"])
+        # a thread that dies does not fail a cell: look for it in the console
+        died = [line for line in log if "RuntimeError" in line or "Aborted(" in line]
+        print(*died, sep="\n", flush=True)
+        failed |= bool(died)
         page.context.close()
 sys.exit(failed)

@@ -1,5 +1,6 @@
-"""Serve dist/ on http://localhost:8000 with the headers threads need."""
+"""Serve dist/ on http://localhost:8000 (or the port given) with the headers threads need."""
 
+import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -11,5 +12,6 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-print("http://localhost:8000")
-ThreadingHTTPServer(("localhost", 8000), partial(Handler, directory="dist")).serve_forever()
+port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+print(f"http://localhost:{port}", flush=True)
+ThreadingHTTPServer(("localhost", port), partial(Handler, directory="dist")).serve_forever()
